@@ -1280,10 +1280,11 @@ function project3D(x, y, z) {
   const z1 = x * camSinA + z * camCosA;
   const y2 = y * camCosE - z1 * camSinE;
   const z2 = y * camSinE + z1 * camCosE;
+  const portraitScale = W <= 700 ? Math.min(1.4, Math.max(1, H / W)) : 1;
   const depthScale = Math.max(0.6, Math.min(1.4, 1 + z2 / 900));
   return {
     sx: cx + (x1 + panX) * zoom,
-    sy: cy + (y2 + panY) * zoom,
+    sy: cy + (y2 * portraitScale + panY) * zoom,
     z: z2,
     depthScale
   };
