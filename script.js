@@ -1280,7 +1280,11 @@ function project3D(x, y, z) {
   const z1 = x * camSinA + z * camCosA;
   const y2 = y * camCosE - z1 * camSinE;
   const z2 = y * camSinE + z1 * camCosE;
-  const portraitScale = W <= 700 ? Math.min(1.4, Math.max(1, H / W)) : 1;
+  const maxOrbitY = orbitRadius(560) * Math.abs(camSinE);
+  const safePortraitHeight = Math.max(1, H - 250);
+  const portraitScale = W <= 700 && H > W && maxOrbitY > 0
+    ? Math.min(1.9, Math.max(1, safePortraitHeight / (2 * maxOrbitY)))
+    : 1;
   const depthScale = Math.max(0.6, Math.min(1.4, 1 + z2 / 900));
   return {
     sx: cx + (x1 + panX) * zoom,
