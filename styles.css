@@ -312,6 +312,14 @@
     background: rgba(5, 35, 15, 0.8) !important;
     box-shadow: 0 0 10px rgba(50, 255, 120, 0.45);
   }
+  /* شاشەی مامناوەند: دوگمەکان دەچنە ژێر ناونیشانەکە تا دایان نەپۆشن */
+  @media (min-width: 701px) and (max-width: 1240px) {
+    .controls {
+      top: 54px;
+      max-width: calc(100% - 40px);
+      flex-wrap: wrap;
+    }
+  }
   /* مۆبایل: ناونیشان و دوگمەکان لە دوو تەبەقەی تەواو جیاواز و ڕێکخراودا دادەنیشێت */
   @media (max-width: 700px) {
     html, body {
@@ -391,4 +399,22 @@
     }
     .btn svg { width: 17px; height: 17px; }
     #langBtn .lbl-short { font-size: 10px; }
+  }
+  /* دیاریکردنی دوگمەی چالاک بۆ بەکارهێنەرانی تەختەکلیل */
+  button:focus-visible, a:focus-visible {
+    outline: 2px solid #ffdd55;
+    outline-offset: 2px;
+  }
+  /* ئەگەر JavaScript کار نەکات: تەنیا لیستی لینکەکان پیشان بدە */
+  .no-js #loadingScreen, .no-js #introFade, .no-js .controls, .no-js .hint,
+  .no-js .modal-close, .no-js .modal-bottom { display: none !important; }
+  .no-js #linksModal { opacity: 1; visibility: visible; pointer-events: auto; }
+  .no-js .modal-box { transform: none; }
+  /* ڕێزگرتن لە هەڵبژاردەی "کەمکردنەوەی جووڵە"ی ئامێرەکە */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+    }
+    #tourBtn.active-tour { animation: none; }
   }
